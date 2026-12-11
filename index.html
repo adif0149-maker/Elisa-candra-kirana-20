@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Selamat Ulang Tahun ke-20, Elisa Candra Kirana ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Elegan & Romantis) + Plus Jakarta Sans (Bersih & Nyaman Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF8FA',
+              100: '#FFEFF4',
+              200: '#FFDCE7',
+              300: '#FFC0D3',
+              400: '#FF94B4',
+              500: '#F4628E',
+              600: '#DE3B6D',
+              700: '#BA2654',
+            },
+            rosegold: {
+              light: '#F7D6D0',
+              DEFAULT: '#D48C84',
+              dark: '#9E5A53',
+            },
+            cream: {
+              50: '#FFFDFB',
+              100: '#FDF6F0',
+              200: '#F7EAE0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       VARIABEL & KURVA TRANSISI BUTTER-SMOOTH
+       ========================================================================== */
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #FFF8FA 0%, #FFEFF4 45%, #FDF6F0 100%);
+      color: #4A2532;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Floating Blobs di Latar Belakang */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(25px, -30px) scale(1.06); }
+      100% { transform: translate(-20px, 20px) scale(0.96); }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 192, 211, 0.55);
+      box-shadow: 0 20px 50px -15px rgba(222, 59, 109, 0.12),
+                  0 4px 16px -4px rgba(158, 90, 83, 0.06);
+    }
+
+    /* ==========================================================================
+       ANIMASI AMPLOP 3D INTERAKTIF (HALAMAN PEMBUKA)
+       ========================================================================== */
+    .envelope-scene {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      transition: transform 0.8s var(--ease-spring);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-wrapper {
+        width: 360px;
+        height: 240px;
+      }
+    }
+
+    .envelope-scene:hover .envelope-wrapper {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #F8A5BE, #E87498);
+      border-radius: 18px;
+      box-shadow: 0 25px 45px -12px rgba(212, 65, 112, 0.35);
+    }
+
+    /* Kartu Surat di Dalam Amplop */
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 84%;
+      background: #FFFDFB;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #FFE3EC;
+      z-index: 2;
+      transition: transform 1s var(--ease-out-expo) 0.35s, opacity 0.8s ease;
+    }
+
+    /* Saku Depan Amplop */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #FFC2D4 0%, #FF9EBB 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(235, 110, 149, 0.35) 0%, transparent 60%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* Tutup Atas Amplop (Flap) */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #FFACC5 0%, #F782A5 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      z-index: 4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transition: transform 0.75s var(--ease-out-expo), z-index 0.1s linear 0.35s;
+      filter: drop-shadow(0 6px 10px rgba(186, 38, 84, 0.18));
+    }
+
+    /* Segel Lilin Hati (Wax Seal) */
+    .wax-seal {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      background: radial-gradient(circle at 30% 30%, #F4628E, #BA2654);
+      border-radius: 9999px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(186, 38, 84, 0.45),
+                  inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      border: 2px solid rgba(255, 220, 231, 0.65);
+      transition: transform 0.5s var(--ease-spring), opacity 0.4s ease;
+      animation: pulseSeal 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    /* State Saat Amplop Dibuka */
+    .envelope-scene.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-scene.is-open .wax-seal {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+
+    .envelope-scene.is-open .envelope-letter {
+      transform: translateY(-95px) scale(1.04);
+    }
+
+    /* ==========================================================================
+       TRANSISI ANGKA USIA 19 -> 20
+       ========================================================================== */
+    .age-digit-container {
+    display: inline-block;
+    height: 1.15em;
+    line-height: 1.15em;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+    .age-roller {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+    .age-roller.show-twenty {
+      transform: translateY(-50%);
+    }
+
+    /* ==========================================================================
+       MULTI-CHAPTER STORY CARDS (PESAN PANJANG)
+       ========================================================================== */
+    .chapter-viewport {
+      position: relative;
+      overflow: hidden;
+      transition: height 0.55s var(--ease-out-expo);
+    }
+
+    .chapter-slide {
+      transition: opacity 0.5s var(--ease-smooth), transform 0.6s var(--ease-out-expo);
+    }
+
+    .chapter-slide.hidden-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateX(-32px);
+      pointer-events: none;
+    }
+
+    .chapter-slide.hidden-right {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      transform: translateX(32px);
+      pointer-events: none;
+    }
+
+    .chapter-slide.active {
+      position: relative;
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar Halus untuk Surat Panjang jika diperlukan */
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 220, 231, 0.3);
+      border-radius: 10px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(244, 98, 142, 0.45);
+      border-radius: 10px;
+    }
+
+    /* ==========================================================================
+       POLAROID CAROUSEL STACK
+       ========================================================================== */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 14px 14px 22px 14px;
+      border-radius: 18px;
+      box-shadow: 0 22px 45px -15px rgba(74, 37, 50, 0.16),
+                  0 4px 12px rgba(222, 59, 109, 0.08);
+      border: 1px solid rgba(255, 220, 231, 0.8);
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.5s ease;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFEFF4;
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo), opacity 0.4s ease;
+    }
+
+    /* Efek Tumpukan Polaroid di Belakang */
+    .polaroid-stack-bg-1 {
+      position: absolute;
+      inset: 0;
+      background: #FFFDFB;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 192, 211, 0.6);
+      transform: rotate(-3.5deg) scale(0.96);
+      z-index: -1;
+      transition: transform 0.6s var(--ease-spring);
+    }
+
+    .polaroid-stack-bg-2 {
+      position: absolute;
+      inset: 0;
+      background: #FFF8FA;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 192, 211, 0.45);
+      transform: rotate(3.2deg) scale(0.93);
+      z-index: -2;
+      transition: transform 0.6s var(--ease-spring);
+    }
+
+    /* ==========================================================================
+       TOMBOL INTERAKTIF & MICRO-INTERACTIONS
+       ========================================================================== */
+    .btn-smooth {
+      transition: transform 0.35s var(--ease-spring),
+                  box-shadow 0.35s var(--ease-smooth),
+                  background-color 0.3s ease;
+    }
+
+    .btn-smooth:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-smooth:active:not(:disabled) {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    /* Animasi Hati Melayang (Kirim Peluk & Cinta) */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatHeartUp var(--duration, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHeartUp {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(var(--sway-1, 15px), -60px) scale(1.1) rotate(var(--rot-1, 10deg));
+      }
+      55% {
+        opacity: 0.95;
+        transform: translate(var(--sway-2, -20px), -230px) scale(1) rotate(var(--rot-2, -12deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--sway-3, 18px), -440px) scale(0.75) rotate(var(--rot-3, 15deg));
+      }
+    }
+
+    /* Reveal Animation saat Halaman Utama Muncul */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="selection:bg-blush-200 selection:text-blush-700">
+
+  <!-- Ambient Soft Background Blobs -->
+  <div class="ambient-blob w-72 h-72 bg-blush-300 top-[-40px] left-[-60px]"></div>
+  <div class="ambient-blob w-80 h-80 bg-rosegold-light bottom-[10%] right-[-70px]" style="animation-delay: -5s;"></div>
+  <div class="ambient-blob w-64 h-64 bg-blush-200 top-[45%] left-[15%]" style="animation-delay: -9s;"></div>
+
+  <!-- Canvas Konfeti & Kelopak Bunga Pink Lembut -->
+  <canvas id="petalCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- ==========================================================================
+       LAYAR 1: HALAMAN PEMBUKA (AMPLOP SURAT 3D INTERAKTIF)
+       ========================================================================== -->
+  <section id="openingScreen" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 bg-gradient-to-br from-blush-50 via-blush-100 to-cream-100 transition-all duration-1000 ease-out">
+    
+    <div class="text-center mb-8 max-w-md transition-all duration-700" id="openingHeader">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 text-blush-600 text-xs font-semibold tracking-widest uppercase mb-3 shadow-sm">
+        ✨ Especially yours, ✨
+      </span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#4A2532] leading-tight">
+        To Elisa Candra Kirana
+      </h1>
+      <p class="text-sm sm:text-base text-[#7D4B5B] mt-2">
+        Hari ini 10 Desember 2026, semesta merayakan kehadiranmu...
+      </p>
+    </div>
+
+    <!-- Amplop 3D Interaktif -->
+    <div id="envelopeTrigger" class="envelope-scene my-2" role="button" tabindex="0" aria-label="About you">
+      <div class="envelope-wrapper">
+        <div class="envelope-back"></div>
+        
+        <!-- Kartu di Dalam Amplop -->
+        <div class="envelope-letter">
+          <p class="font-serif italic text-blush-600 text-sm">Chapter 20 Begins</p>
+          <p class="font-serif font-bold text-lg text-[#4A2532] mt-1">Happy 20th Birthday!</p>
+          <div class="w-10 h-0.5 bg-blush-300 rounded-full my-2"></div>
+          <p class="text-xs text-[#7D4B5B]">Elisa Candra Kirana</p>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Segel Lilin Hati -->
+        <div class="wax-seal">
+          <svg class="w-6 h-6 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <p id="tapHint" class="mt-8 text-xs sm:text-sm font-medium text-blush-600 flex items-center gap-2 animate-bounce">
+      <span>Sentuh segel ini untuk menyelami semestamu!</span>
+      <span>💌</span>
+    </p>
+  </section>
+
+  <!-- ==========================================================================
+       LAYAR 2: KONTEN UTAMA KARTU ULANG TAHUN KE-20
+       ========================================================================== -->
+  <main id="mainContent" class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-24 hidden">
+
+    <!-- 1. HERO HEADER & TRANSISI ANGKA USIA 19 -> 20 -->
+    <header class="text-center pt-4 pb-6 reveal-section">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-sm mb-5">
+        <span class="w-2 h-2 rounded-full bg-blush-500 animate-ping"></span>
+        <span class="text-xs font-semibold tracking-wider uppercase text-blush-700">Celebrating Two Decades of You</span>
+      </div>
+
+      <!-- Animasi Angka Usia 19 Menjadi 20 -->
+      <div class="flex items-center justify-center gap-3 my-2">
+        <span class="font-serif text-5xl sm:text-6xl font-bold text-rosegold-dark/40 line-through decoration-blush-400/60 decoration-2 select-none">
+          19
+        </span>
+        <svg class="w-6 h-6 text-blush-500 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+        <div class="relative inline-flex items-center justify-center px-5 py-1.5 rounded-2xl bg-gradient-to-br from-blush-500 to-blush-600 text-white shadow-lg shadow-blush-500/25">
+          <span class="font-serif text-5xl sm:text-6xl font-bold tracking-tight">
+            <span class="age-digit-container">
+              <span id="ageRoller" class="age-roller">
+                <span>19</span>
+                <span>20</span>
+              </span>
+            </span>
+          </span>
+          <span class="absolute -top-2 -right-2 text-lg">✨</span>
+        </div>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#4A2532] mt-5 leading-tight">
+        Selamat Ulang Tahun,<br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blush-600 via-blush-500 to-rosegold-dark">
+          Elisa Candra Kirana
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-[#7D4B5B] max-w-md mx-auto mt-3 leading-relaxed">
+        Semoga semesta merengkuh dan menjagamu dengan penuh kasih pada setiap alur hidupmu.
+        Semoga dua puluh mempertemukanmu dengan hal-hal lebih baik setiap harinya.
+        Semoga manusia-manusia di sekelilingmu dan alam semesta senantiasa merayakanmu dengan penuh cinta.
+        Semoga semogamu di tahun ini dan tahun-tahun berikutnya tak hanya menjadi kata 'semoga',
+        tetapi juga didengarkan dan dikabulkan satu per satu oleh Sang Maha Kuasa.
+      </p>
+    </header>
+
+    <!-- 2. PEMUTAR MUSIK SPOTIFY MINI PLAYER -->
+    <section class="my-6 reveal-section" style="transition-delay: 120ms;">
+      <div class="glass-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-blush-100 flex items-center justify-center text-blush-600">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-blush-700">Soundtrack Hari Ini</h2>
+              <p class="text-[11px] text-[#7D4B5B]">Putar lagunya sambil membaca surat di bawah ya 🎶</p>
+            </div>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-blush-100/80 text-blush-600">For Elisa</span>
+        </div>
+
+        <!-- ====================================================================
+             TEMPEL EMBED SPOTIFY DI SINI
+             Cara mengganti lagu:
+             1. Buka lagu di Spotify -> Klik Bagikan (Share) -> Sematkan trek (Embed track)
+             2. Salin kode <iframe> atau cukup ganti bagian URL src="..." di bawah ini
+             3. Pastikan height="80" agar tampilan tetap compact dan rapi!
+             ==================================================================== -->
+        <div class="rounded-2xl p-4 bg-white/80 border border-blush-200/70 shadow-sm">
+  <audio id="bgMusic" controls class="w-full h-10">
+    <source src="lagu.mp3" type="audio/mpeg">
+    Browser tidak mendukung pemutar audio.
+  </audio>
+</div>
+
+<script>
+  const audio = document.getElementById('bgMusic');
+  // Mengatur agar lagu mulai dari detik ke-154 (02:34) saat pertama kali diputar
+  audio.addEventListener('loadedmetadata', function() {
+    audio.currentTime = 42;
+  }, { once: true });
+</script>
+        <!-- ==================================================================== -->
+      </div>
+    </section>
+
+    <!-- 3. MULTI-CHAPTER STORY CARDS (SURAT & PESAN PANJANG) -->
+    <section class="my-8 reveal-section" style="transition-delay: 220ms;">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        
+        <!-- Header Kartu Surat & Indikator Bab -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-blush-200/60">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💌</span>
+            <span id="chapterBadge" class="text-xs font-bold uppercase tracking-widest text-blush-600">
+              Bab 1 dari 3 • Ucapan Pembuka
+            </span>
+          </div>
+          <!-- Dots Indicator -->
+          <div class="flex items-center gap-1.5" id="chapterDots">
+            <button onclick="goToChapter(0)" class="w-6 h-2 rounded-full bg-blush-500 transition-all duration-300" aria-label="Bab 1"></button>
+            <button onclick="goToChapter(1)" class="w-2 h-2 rounded-full bg-blush-200 hover:bg-blush-300 transition-all duration-300" aria-label="Bab 2"></button>
+            <button onclick="goToChapter(2)" class="w-2 h-2 rounded-full bg-blush-200 hover:bg-blush-300 transition-all duration-300" aria-label="Bab 3"></button>
+          </div>
+        </div>
+
+        <!-- Viewport Konten Bab Surat -->
+        <div id="chapterViewport" class="chapter-viewport">
+          
+          <!-- ================================================================
+               EDIT PESAN BAB 1 DI SINI (Ucapan Pembuka)
+               ================================================================ -->
+          <article class="chapter-slide active" data-chapter="0" data-title="Bab 1 dari 3 • Ucapan Pembuka">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#4A2532] mb-4">
+              Hari Ini, Semesta Ikut Merayakanmu 🌸
+            </h3>
+            <div class="space-y-4 text-sm sm:text-base text-[#5C3442] leading-relaxed letter-scroll max-h-[360px] overflow-y-auto pr-1">
+              <p>
+                Haii Love, <strong>Elisa Candra Kirana</strong>.
+              </p>
+              <p>
+                Selamat bertambah usia, pemilik cerita. Jiwa yang telah menempuh banyak perjalanan nya. Pada akhirnya, engkau sampai mencapai titik ini, setelah beragam badai yang mungkin tak pernah di saksikan oleh banyak pasang mata. Terimakasih telah bertahan, meski ada hari-hari ketika dunia terasa begitu berat untuk di peluk.
+              </p>
+              <p>
+                Hari ini, tepat di tanggal kelahiranmu, Berjalan lah sesuai keinginan mu, semoga kali ini semesta lebih ramah kepadamu. Semoga nestapa berganti bahagia, segala resah menemukan muaranya, dan segala luka perlahan menjelama menjadi kekuatan.
+              </p>
+              <p>
+                Tarik napas pelan-pelan, tersenyumlah selebar mungkin hari ini, karena ini adalah harimu. Klik tombol <strong>"Lanjut"</strong> di bawah untuk membaca halaman berikutnya yaa.
+              </p>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               EDIT PESAN BAB 2 DI SINI (Makna Usia 20 Tahun)
+               ================================================================ -->
+          <article class="chapter-slide hidden-right" data-chapter="1" data-title="Bab 2 dari 3 • Makna Usia 20">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#4A2532] mb-4">
+              Selamat Datang di Babak ke 20 Tahun ✨
+            </h3>
+            <div class="space-y-4 text-sm sm:text-base text-[#5C3442] leading-relaxed letter-scroll max-h-[360px] overflow-y-auto pr-1">
+              <p>
+                Hari ini, saya langitkan semua doa terbaik saya untuk kamu. Semoga hal-hal yang membuat kamu runtuh turut menjadi alasan kamu untuk tumbuh. Semoga dunia senantiasa menjagamu di mana pun kamu berada. Semoga hari-hari kamu selalu diiringi cinta yang tidak pernah ada batasnya. Dan semoga, senyum kedua orang tua kamu yang selalu kamu usahakan itu kini sudah terlaksana. May God bless you with endless happiness, abundant health, and all the goodness life has to offer!
+              </p>
+              <p>
+                Tapi satu hal yang harus selalu kamu ingat, <strong>Elisa:</strong>
+              </p>
+              <p>
+                Diantara banyaknya sedih bahkan sempit yang menghampirimu, semoga kamu selalu diberi alasan-alasan kecil yang mampu membangkitkan semangatmu untuk terus memperjuangkan mimpi baikmu. Segala lelah, sakit, yang selalu mampu kamu hadapi. Semoga kamu selalu berterimakasih kepada dirimu yang hebat itu.
+              </p>
+              <p>
+                Sebab, perjalanan mu belum usai, masih ada banyak hal yang harus engkau capai...
+              </p>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               EDIT PESAN BAB 3 DI SINI (Surat Panjang Spesial & Harapan Kita)
+               ================================================================ -->
+          <article class="chapter-slide hidden-right" data-chapter="2" data-title="Bab 3 dari 3 • Surat Panjang Spesial">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#4A2532] mb-4">
+              Surat Kecil Untukmu & Kita 🤍
+            </h3>
+            <div class="space-y-4 text-sm sm:text-base text-[#5C3442] leading-relaxed letter-scroll max-h-[360px] overflow-y-auto pr-1">
+              <p>
+                Kalenderku menandai satu tanggal sebuah lingkaran merah yang memberiku pengumuman bahwa kekasihku ulang tahun hari ini. Seperti merapalkan doa pelan-pelan, aku mulai menuliskan kalimat manis untuknya.
+              </p>
+              <p>
+                Selamat atas kelahiran yang terus berulang dua puluh kali, kekasihku. Halaman ini adalah puncak perayaanku untukmu. Di dalamnya, kusisipkan doa yang tulus dan harapan yang menyala terang, selayaknya lilin di hari bahagiamu.
+              </p>
+              <p>
+                 Lalu terkabulkan, Setelah kau meniupnya.
+              </p>
+              <p class="font-serif italic text-blush-700 font-semibold pt-2">
+                Melalui hadiah kecil ini, aku titipkan cinta yang sederhana. Semoga aku selalu bisa menuliskanmu Puisi ulang tahun setiap tanggalnya tiba 💕
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Navigasi Bab Surat (Kembali & Lanjut) -->
+        <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-blush-200/60">
+          <button
+            id="prevChapterBtn"
+            onclick="changeChapter(-1)"
+            disabled
+            class="btn-smooth px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-blush-100/80 text-blush-700 disabled:opacity-35 disabled:pointer-events-none hover:bg-blush-200/80">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Kembali</span>
+          </button>
+
+          <span id="chapterCounterText" class="text-xs font-medium text-[#8F5B6B]">
+            1 / 3
+          </span>
+
+          <button
+            id="nextChapterBtn"
+            onclick="changeChapter(1)"
+            class="btn-smooth px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-gradient-to-r from-blush-500 to-blush-600 text-white shadow-md shadow-blush-500/20 hover:shadow-lg">
+            <span id="nextChapterLabel">Lanjut</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. GALERI 27 FOTO INTERAKTIF (SMOOTH POLAROID STACK/CAROUSEL) -->
+    <section class="my-10 reveal-section" style="transition-delay: 300ms;">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-blush-600">Our Precious Moments</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#4A2532] mt-1">
+          27 Potret Kenangan 📸
+        </h2>
+        <p class="text-xs sm:text-sm text-[#7D4B5B] mt-1">
+          Geser foto ke kiri/kanan atau gunakan tombol navigasi di bawah
+        </p>
+      </div>
+
+      <!-- Polaroid Container -->
+      <div class="relative max-w-sm mx-auto px-2">
+        <!-- Kartu Tumpukan Latar Belakang -->
+        <div class="polaroid-stack-bg-1" id="stackBg1"></div>
+        <div class="polaroid-stack-bg-2" id="stackBg2"></div>
+
+        <!-- Bingkai Polaroid Utama (Mendukung Touch Swipe) -->
+        <div id="polaroidCard" class="polaroid-frame relative z-10 cursor-grab active:cursor-grabbing">
+          
+          <!-- Badge Nomor Foto -->
+          <div class="absolute top-6 right-6 z-20 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow">
+            <span id="photoIndexLabel">1 / 27</span>
+          </div>
+
+          <!-- Area Gambar -->
+          <div class="polaroid-photo-wrap">
+            <img
+              id="polaroidImage"
+              src=""
+              alt="Kenangan bersama Elisa"
+              draggable="false"
+            />
+          </div>
+
+          <!-- Caption & Tanggal di Bawah Foto Polaroid -->
+          <div class="pt-4 pb-1 px-2 text-center">
+            <p id="polaroidCaption" class="font-serif text-base sm:text-lg font-semibold text-[#4A2532] leading-snug">
+              Memuat kenangan...
+            </p>
+            <p id="polaroidSub" class="text-xs text-[#8F5B6B] mt-1">
+              Elisa Candra Kirana • 20th Chapter
+            </p>
+          </div>
+        </div>
+
+        <!-- Kontrol Navigasi Galeri -->
+        <div class="flex items-center justify-between gap-4 mt-6">
+          <button
+            onclick="prevPhoto()"
+            aria-label="Foto Sebelumnya"
+            class="btn-smooth w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-blush-600 hover:bg-white shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Progress Bar Mini untuk 27 Foto -->
+          <div class="flex-1 flex flex-col items-center">
+            <div class="w-full h-2 bg-blush-200/70 rounded-full overflow-hidden">
+              <div id="galleryProgressBar" class="h-full bg-gradient-to-r from-blush-400 to-blush-600 rounded-full transition-all duration-500 ease-out" style="width: 3.7%;"></div>
+            </div>
+            <span class="text-[11px] font-medium text-[#7D4B5B] mt-1.5">
+              Usap foto atau ketuk tombol panah
+            </span>
+          </div>
+
+          <button
+            onclick="nextPhoto()"
+            aria-label="Foto Berikutnya"
+            class="btn-smooth w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-blush-600 hover:bg-white shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KEJUTAN INTERAKTIF: KIRIM PELUK & CINTA -->
+    <section class="my-10 reveal-section" style="transition-delay: 380ms;">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-100 text-blush-600 text-2xl mb-3 shadow-inner">
+          🤗
+        </div>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#4A2532]">
+          Mau Peluk cayang?
+        </h3>
+        <p class="text-xs sm:text-sm text-[#7D4B5B] max-w-sm mx-auto mt-1.5">
+          Tekan tombol di bawah berkali-kali untuk mengirim pelukan virtual dan pesan hangat buat cayanggg!
+        </p>
+
+        <!-- Kotak Pesan Manis Bergantian -->
+        <div class="min-h-[68px] flex items-center justify-center my-5 px-4 py-3 rounded-2xl bg-white/75 border border-blush-200/80 shadow-inner">
+          <p id="sweetMessageDisplay" class="font-serif italic text-sm sm:text-base text-blush-700 transition-all duration-500">
+            "Klik tombol di bawah untuk menerima peluk & cinta untukmu 💕"
+          </p>
+        </div>
+
+        <button
+          id="sendHugBtn"
+          onclick="triggerHugAndLove(event)"
+          class="btn-smooth inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blush-500 via-blush-600 to-rosegold-dark text-white font-semibold text-sm sm:text-base shadow-lg shadow-blush-500/30 hover:shadow-xl">
+          <span>Kirim Peluk & Cinta</span>
+          <span class="text-lg">💖</span>
+        </button>
+
+        <p class="text-[11px] text-[#8F5B6B] mt-3">
+          Pelukan terkirim: <strong id="hugCounter" class="text-blush-600">0</strong>x
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER PENUTUP -->
+    <footer class="text-center pt-6 pb-8 text-xs text-[#8F5B6B] reveal-section">
+      <div class="w-16 h-0.5 bg-blush-300/60 mx-auto rounded-full mb-4"></div>
+      <p class="font-serif italic text-sm text-[#5C3442]">
+        Made with Love, untuk merayakan 20 tahun indahnya Elisa Candra Kirana.
+      </p>
+      <p class="mt-1 opacity-75">Happy 20th Birthday, Sayang ✨</p>
+    </footer>
+
+  </main>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: DATA KUSTOMISASI & LOGIKA INTERAKTIF HALUS
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. DAFTAR 27 FOTO KENANGAN & CAPTION (MUDAH DIEDIT!)
+       --------------------------------------------------------------------------
+       Petunjuk Kustomisasi:
+       - Simpan file foto Anda (foto1.jpg sampai foto27.jpg) di folder yang sama
+         dengan file HTML ini.
+       - Ubah teks `caption` dan `date` sesuai cerita di balik setiap foto.
+       - Jika file foto lokal belum ada, sistem otomatis menampilkan gambar
+         placeholder estetik berwarna soft pink agar tampilan tetap rapi.
+       ========================================================================== */
+    const GALLERY_PHOTOS = [
+      { src: "foto1.jpg",  caption: "Photobooth pertama kitaaa 🌸", date: "Kenangan #01" },
+      { src: "foto2.jpg",  caption: "Momen pas kita nunggu giliran photoboothnyaaa", date: "Kenangan #02" },
+      { src: "foto3.jpg",  caption: "Foto paling imut di first date kitaaa", date: "Kenangan #03" },
+      { src: "foto4.jpg",  caption: "Elisa dan quack", date: "Kenangan #04" },
+      { src: "foto5.jpg",  caption: "Foto paling anggun dari my bini pas baru mulai hubungan", date: "Kenangan #05" },
+      { src: "foto6.jpg",  caption: "First time kita nontonnn", date: "Kenangan #06" },
+      { src: "foto7.jpg",  caption: "Car Freeday dadakan hari minggu ituuu", date: "Kenangan #07" },
+      { src: "foto8.jpg",  caption: "Foto pas sayang nari tapi aku gabisa nonton", date: "Kenangan #08" },
+      { src: "foto9.jpg",  caption: "Emang kita secocok itu yaaa", date: "Kenangan #09" },
+      { src: "foto10.jpg", caption: "Lagunya terbuang dalam waktu", date: "Kenangan #10" },
+      { src: "foto11.jpg", caption: "AKU SUKAAAA BANGET FOTO INIII!!!", date: "Kenangan #11" },
+      { src: "foto12.jpg", caption: "Foto paling random kitaaa", date: "Kenangan #12" },
+      { src: "foto13.jpg", caption: "Foto paling mengesankan pas sayang nari", date: "Kenangan #13" },
+      { src: "foto14.jpg", caption: "First time nonton sayang nari", date: "Kenangan #14" },
+      { src: "foto15.jpg", caption: "Kita malam mingguan pertama kalii", date: "Kenangan #15" },
+      { src: "foto16.jpg", caption: "Aku janji pas sayang balik ke semarang, foto ini ada di dompetku", date: "Kenangan #16" },
+      { src: "foto17.jpg", caption: "Cutie pookie patootie", date: "Kenangan #17" },
+      { src: "foto18.jpg", caption: "My star girl", date: "Kenangan #18" },
+      { src: "foto19.jpg", caption: "First time kita konserrr", date: "Kenangan #19" },
+      { src: "foto20.jpg", caption: "Kemenangan terbaik tahun ini!!!", date: "Kenangan #20" },
+      { src: "foto21.jpg", caption: "Kita dikafe cold n brew", date: "Kenangan #21" },
+      { src: "foto22.jpg", caption: "My girllll", date: "Kenangan #22" },
+      { src: "foto23.jpg", caption: "Kitaaa lucuuuuuuuuu", date: "Kenangan #23" },
+      { src: "foto24.jpg", caption: "Candid terbaikk cayanggg", date: "Kenangan #24" },
+      { src: "foto25.jpg", caption: "Lucuuuuuu", date: "Kenangan #25" },
+      { src: "foto26.jpg", caption: "Kita dan,", date: "Kenangan #26" },
+      { src: "foto27.jpg", caption: "Selamanya. Elisa Candra Kirana💖", date: "Kenangan #27" }
+    ];
+
+    /* ==========================================================================
+       2. DAFTAR PESAN MANIS UNTUK TOMBOL "KIRIM PELUK & CINTA"
+       ========================================================================== */
+    const SWEET_MESSAGES = [
+      "Pelukan paling hangat untuk Elisa yang hari ini resmi berusia 20 tahun! 🤗💕",
+      "Kamu adalah anugerah terindah yang pernah hadir di hidupuuu✨",
+      "Jangan lupa bahagia hari ini ya, karena senyummu itu favoritku! 🌸",
+      "Selamat terlahir untuk ke 20 kali, cantik! Aku bangga banget sama semua pencapaianmu. 🎂",
+      "Kapan pun kamu butuh sandaran, pelukanku selalu terbukaaa 🤍",
+      "Semoga di usia 20 ini semua impian baikmu satu per satu terwujud yaaa! 🌟",
+      "Terima kasih sudah menjadi Elisa yang penuh kasih💖",
+      "I love you more than words can ever explain, Elisa Candra Kirana💌"
+    ];
+
+    /* ==========================================================================
+       3. LOGIKA HALAMAN PEMBUKA (AMPLOP 3D & TRANSISI KE KONTEN UTAMA)
+       ========================================================================== */
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const openingScreen = document.getElementById('openingScreen');
+    const mainContent = document.getElementById('mainContent');
+    const ageRoller = document.getElementById('ageRoller');
+    let isEnvelopeOpened = false;
+
+    function openBirthdayEnvelope() {
+      if (isEnvelopeOpened) return;
+      isEnvelopeOpened = true;
+
+      // 1. Animasi membuka flap amplop & mengeluarkan kartu surat
+      envelopeTrigger.classList.add('is-open');
+      document.getElementById('tapHint').style.opacity = '0';
+
+      // 2. Semburan kelopak bunga & konfeti pink lembut
+      burstPinkPetals(95);
+
+      // 3. Transisi halus menghilangkan layar pembuka dan memunculkan halaman utama
+      setTimeout(() => {
+        openingScreen.style.opacity = '0';
+        openingScreen.style.transform = 'scale(1.04)';
+        openingScreen.style.pointerEvents = 'none';
+
+        mainContent.classList.remove('hidden');
+
+        // Trigger animasi reveal bertahap pada setiap section
+        requestAnimationFrame(() => {
+          const sections = document.querySelectorAll('.reveal-section');
+          sections.forEach((sec) => sec.classList.add('is-visible'));
+
+          // Animasi rolling angka usia dari 19 ke 20
+          setTimeout(() => {
+            ageRoller.classList.add('show-twenty');
+            burstPinkPetals(45);
+          }, 450);
+        });
+
+        setTimeout(() => {
+          openingScreen.style.display = 'none';
+        }, 1000);
+      }, 1150);
+    }
+
+    envelopeTrigger.addEventListener('click', openBirthdayEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBirthdayEnvelope();
+      }
+    });
+
+    /* ==========================================================================
+       4. LOGIKA MULTI-CHAPTER STORY CARDS (SURAT PANJANG)
+       ========================================================================== */
+    let currentChapter = 0;
+    const chapterSlides = document.querySelectorAll('.chapter-slide');
+    const totalChapters = chapterSlides.length;
+    const chapterBadge = document.getElementById('chapterBadge');
+    const chapterCounterText = document.getElementById('chapterCounterText');
+    const prevChapterBtn = document.getElementById('prevChapterBtn');
+    const nextChapterBtn = document.getElementById('nextChapterBtn');
+    const nextChapterLabel = document.getElementById('nextChapterLabel');
+    const chapterDots = document.getElementById('chapterDots').children;
+
+    function goToChapter(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= totalChapters || targetIndex === currentChapter) return;
+
+      chapterSlides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'hidden-left', 'hidden-right');
+        if (idx === targetIndex) {
+          slide.classList.add('active');
+        } else if (idx < targetIndex) {
+          slide.classList.add('hidden-left');
+        } else {
+          slide.classList.add('hidden-right');
+        }
+      });
+
+      currentChapter = targetIndex;
+
+      // Update label judul bab & nomor halaman
+      const activeSlide = chapterSlides[currentChapter];
+      chapterBadge.textContent = activeSlide.getAttribute('data-title');
+      chapterCounterText.textContent = `${currentChapter + 1} / ${totalChapters}`;
+
+      // Update dots indicator
+      Array.from(chapterDots).forEach((dot, idx) => {
+        if (idx === currentChapter) {
+          dot.className = 'w-6 h-2 rounded-full bg-blush-500 transition-all duration-300';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-blush-200 hover:bg-blush-300 transition-all duration-300';
+        }
+      });
+
+      // Update status tombol Kembali & Lanjut
+      prevChapterBtn.disabled = currentChapter === 0;
+      if (currentChapter === totalChapters - 1) {
+        nextChapterLabel.textContent = 'Selesai Membaca';
+        nextChapterBtn.classList.add('opacity-90');
+      } else {
+        nextChapterLabel.textContent = 'Lanjut';
+        nextChapterBtn.classList.remove('opacity-90');
+      }
+    }
+
+    function changeChapter(delta) {
+      if (currentChapter + delta >= totalChapters) {
+        // Jika sudah di bab terakhir dan diklik, beri kejutan partikel kecil
+        burstPinkPetals(35);
+        return;
+      }
+      goToChapter(currentChapter + delta);
+    }
+
+    /* ==========================================================================
+       5. LOGIKA GALERI 27 FOTO POLAROID + SMART PRELOADING + TOUCH SWIPE
+       ========================================================================== */
+    let currentPhotoIdx = 0;
+    const totalPhotos = GALLERY_PHOTOS.length;
+    const polaroidImage = document.getElementById('polaroidImage');
+    const polaroidCaption = document.getElementById('polaroidCaption');
+    const polaroidSub = document.getElementById('polaroidSub');
+    const photoIndexLabel = document.getElementById('photoIndexLabel');
+    const galleryProgressBar = document.getElementById('galleryProgressBar');
+    const polaroidCard = document.getElementById('polaroidCard');
+    const stackBg1 = document.getElementById('stackBg1');
+    const stackBg2 = document.getElementById('stackBg2');
+
+    // Cache preloaded images agar perpindahan 27 foto instan & tidak patah-patah
+    const preloadedCache = new Set();
+
+    function getFallbackPlaceholder(index) {
+      const num = index + 1;
+      return `https://placehold.co/600x650/FFEFF4/DE3B6D?text=Kenangan+%23${num}%0A(foto${num}.jpg)`;
+    }
+
+    function preloadAdjacentPhotos(index) {
+      const indicesToPreload = [
+        index,
+        (index + 1) % totalPhotos,
+        (index + 2) % totalPhotos,
+        (index - 1 + totalPhotos) % totalPhotos
+      ];
+
+      indicesToPreload.forEach((idx) => {
+        const src = GALLERY_PHOTOS[idx].src;
+        if (!preloadedCache.has(src)) {
+          const img = new Image();
+          img.src = src;
+          preloadedCache.add(src);
+        }
+      });
+    }
+
+    function renderPhoto(index, direction = 0) {
+      const item = GALLERY_PHOTOS[index];
+
+      // Animasi transisi halus pada kartu polaroid
+      if (direction !== 0) {
+        polaroidCard.style.transform = `translateX(${direction * -18}px) rotate(${direction * -2}deg)`;
+        polaroidCard.style.opacity = '0.75';
+        stackBg1.style.transform = `rotate(${direction * 4.5}deg) scale(0.96)`;
+        stackBg2.style.transform = `rotate(${direction * -4}deg) scale(0.93)`;
+      }
+
+      setTimeout(() => {
+        // Pasang fallback otomatis jika foto lokal belum dimasukkan
+        polaroidImage.onerror = function () {
+          this.onerror = null;
+          this.src = getFallbackPlaceholder(index);
+        };
+
+        polaroidImage.src = item.src;
+        polaroidCaption.textContent = item.caption;
+        polaroidSub.textContent = `${item.date} • Elisa Candra Kirana`;
+        photoIndexLabel.textContent = `${index + 1} / ${totalPhotos}`;
+
+        const progressPercent = ((index + 1) / totalPhotos) * 100;
+        galleryProgressBar.style.width = `${progressPercent}%`;
+
+        // Kembalikan posisi kartu dengan kurva spring mulus
+        polaroidCard.style.transform = 'translateX(0px) rotate(0deg)';
+        polaroidCard.style.opacity = '1';
+        stackBg1.style.transform = 'rotate(-3.5deg) scale(0.96)';
+        stackBg2.style.transform = 'rotate(3.2deg) scale(0.93)';
+
+        // Preload foto berikutnya & sebelumnya
+        preloadAdjacentPhotos(index);
+      }, direction !== 0 ? 160 : 0);
+    }
+
+    function nextPhoto() {
+      currentPhotoIdx = (currentPhotoIdx + 1) % totalPhotos;
+      renderPhoto(currentPhotoIdx, 1);
+    }
+
+    function prevPhoto() {
+      currentPhotoIdx = (currentPhotoIdx - 1 + totalPhotos) % totalPhotos;
+      renderPhoto(currentPhotoIdx, -1);
+    }
+
+    // Touch Swipe & Mouse Drag Support pada Bingkai Polaroid
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let isDragging = false;
+
+    polaroidCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    polaroidCard.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipeGesture();
+    }, { passive: true });
+
+    polaroidCard.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      touchStartX = e.screenX;
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      touchEndX = e.screenX;
+      handleSwipeGesture();
+    });
+
+    function handleSwipeGesture() {
+      const swipeThreshold = 42;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          nextPhoto(); // Usap ke kiri -> Foto berikutnya
+        } else {
+          prevPhoto(); // Usap ke kanan -> Foto sebelumnya
+        }
+      }
+    }
+
+    // Inisialisasi foto pertama saat halaman dimuat
+    renderPhoto(0, 0);
+
+    /* ==========================================================================
+       6. KEJUTAN INTERAKTIF: TOMBOL "KIRIM PELUK & CINTA"
+       ========================================================================== */
+    let hugCount = 0;
+    let lastMessageIndex = -1;
+    const sweetMessageDisplay = document.getElementById('sweetMessageDisplay');
+    const hugCounterEl = document.getElementById('hugCounter');
+
+    function triggerHugAndLove(event) {
+      hugCount++;
+      hugCounterEl.textContent = hugCount;
+
+      // Pilih pesan manis secara bergantian (tidak mengulang pesan yang sama berturut-turut)
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * SWEET_MESSAGES.length);
+      } while (nextIdx === lastMessageIndex && SWEET_MESSAGES.length > 1);
+      lastMessageIndex = nextIdx;
+
+      sweetMessageDisplay.style.opacity = '0';
+      sweetMessageDisplay.style.transform = 'translateY(6px)';
+      setTimeout(() => {
+        sweetMessageDisplay.textContent = `"${SWEET_MESSAGES[nextIdx]}"`;
+        sweetMessageDisplay.style.opacity = '1';
+        sweetMessageDisplay.style.transform = 'translateY(0)';
+      }, 180);
+
+      // Munculkan partikel hati melayang dengan gerakan acak mulus
+      const rect = event.currentTarget.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
+      const heartIcons = ['💖', '💗', '💓', '🌸', '💕', '🤍'];
+      const count = 9;
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+
+        const offsetX = (Math.random() - 0.5) * 90;
+        const size = 18 + Math.random() * 16;
+        const duration = 2.4 + Math.random() * 1.4;
+
+        heart.style.left = `${originX + offsetX}px`;
+        heart.style.top = `${originY}px`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.setProperty('--duration', `${duration}s`);
+        heart.style.setProperty('--sway-1', `${(Math.random() - 0.5) * 60}px`);
+        heart.style.setProperty('--sway-2', `${(Math.random() - 0.5) * 90}px`);
+        heart.style.setProperty('--sway-3', `${(Math.random() - 0.5) * 110}px`);
+        heart.style.setProperty('--rot-1', `${(Math.random() - 0.5) * 35}deg`);
+        heart.style.setProperty('--rot-2', `${(Math.random() - 0.5) * 45}deg`);
+        heart.style.setProperty('--rot-3', `${(Math.random() - 0.5) * 55}deg`);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000 + 100);
+      }
+    }
+
+    /* ==========================================================================
+       7. ENGINE PARTIKEL KELOPAK BUNGA & KONFETI PINK LEMBUT (HTML5 CANVAS)
+       ========================================================================== */
+    const canvas = document.getElementById('petalCanvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const PETAL_COLORS = [
+      'rgba(255, 182, 203, 0.85)',
+      'rgba(244, 98, 142, 0.75)',
+      'rgba(255, 214, 226, 0.9)',
+      'rgba(212, 140, 132, 0.75)',
+      'rgba(255, 148, 180, 0.8)'
+    ];
+
+    function burstPinkPetals(amount = 60) {
+      for (let i = 0; i < amount; i++) {
+        petals.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * (0.35 + Math.random() * 0.25),
+          vx: (Math.random() - 0.5) * 7,
+          vy: -3 - Math.random() * 6,
+          gravity: 0.08 + Math.random() * 0.05,
+          drag: 0.985,
+          size: 6 + Math.random() * 7,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.12,
+          swaySpeed: 0.03 + Math.random() * 0.04,
+          swayOffset: Math.random() * Math.PI * 2,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+          alpha: 1
+        });
+      }
+
+      if (!animationFrameId) {
+        animatePetals();
+      }
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.vx *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx + Math.sin(p.swayOffset) * 0.8;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        p.swayOffset += p.swaySpeed;
+
+        if (p.y > canvas.height * 0.78) {
+          p.alpha -= 0.018;
+        }
+
+        if (p.alpha <= 0 || p.y > canvas.height + 30) {
+          petals.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+
+        // Gambar bentuk kelopak bunga lembut
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size / 2);
+        ctx.bezierCurveTo(p.size / 2, -p.size / 2, p.size / 2, p.size / 2, 0, p.size / 1.4);
+        ctx.bezierCurveTo(-p.size / 2, p.size / 2, -p.size / 2, -p.size / 2, 0, -p.size / 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (petals.length > 0) {
+        animationFrameId = requestAnimationFrame(animatePetals);
+      } else {
+        animationFrameId = null;
+      }
+    }
+  </script>
+</body>
+</html>
